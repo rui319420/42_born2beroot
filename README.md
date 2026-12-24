@@ -163,6 +163,39 @@ sudo aptitude safe-upgrade #安全な範囲での更新のみを実施する
 aptは軽量、aptitudeは多機能
 VScodeとVisual Studioみたいなもの
 
+### UFW
+
+```bash
+sudo ufw --version
+sudo systemctl status ufw
+sudo ufw status
+sudo ufw status verbose  # 4242番の受信許可を確認
+
+# 8080番のルールが未登録の場合に、一時的に追加して削除
+sudo ufw allow 8080
+sudo ufw status numbered
+sudo ufw delete allow 8080
+sudo ufw status numbered
+```
+
+### SSH
+
+```bash
+# 仮想マシン側
+dpkg -s openssh-server
+sudo systemctl is-active ssh   # 現在の稼働状態
+sudo systemctl is-enabled ssh  # 自動起動の設定
+sudo ss -tlnp | grep sshd      # 待ち受けが4242番のみか確認
+sudo sshd -T | grep permitrootlogin  # permitrootlogin no を確認
+```
+
+```bash
+# ホストマシン側
+ssh -p 4242 testuser@localhost
+exit  # ログイン後、ホスト側に戻る
+ssh -p 4242 root@localhost  # ログインが拒否されることを確認
+```
+
 # Resources
 
 ### References
